@@ -39,19 +39,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const navbar = document.querySelector('.navbar');
     if (navbar) {
-        let lastScroll = 0;
         window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 50) {
-                navbar.style.background = 'rgba(0, 0, 0, 0.95)';
-                navbar.style.borderBottomColor = 'rgba(255, 255, 255, 0.1)';
+            if (window.pageYOffset > 50) {
+                navbar.style.background = 'rgba(250, 250, 250, 0.95)';
+                navbar.style.borderBottomColor = 'rgba(216, 155, 160, 0.15)';
             } else {
-                navbar.style.background = 'rgba(0, 0, 0, 0.8)';
-                navbar.style.borderBottomColor = 'rgba(255, 255, 255, 0.05)';
+                navbar.style.background = 'rgba(250, 250, 250, 0.85)';
+                navbar.style.borderBottomColor = 'rgba(216, 155, 160, 0.1)';
             }
-            
-            lastScroll = currentScroll;
         });
     }
 
@@ -97,6 +92,19 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', updateActiveNav);
     updateActiveNav();
 
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                sectionObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
     const scrollIndicator = document.querySelector('.scroll-indicator');
     if (scrollIndicator) {
         window.addEventListener('scroll', () => {
@@ -104,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 scrollIndicator.style.opacity = '0';
                 scrollIndicator.style.transition = 'opacity 0.3s ease';
             } else {
-                scrollIndicator.style.opacity = '0.6';
+                scrollIndicator.style.opacity = '0.7';
             }
         });
     }
@@ -165,6 +173,26 @@ document.addEventListener('DOMContentLoaded', function() {
         honorObserver.observe(card);
     });
 
-    console.log('%cAnna Kozak Portfolio', 'color: #d4af37; font-size: 24px; font-weight: bold; font-family: "Dancing Script", cursive;');
-    console.log('%cElegant. Professional. Refined.', 'color: #999; font-size: 12px; letter-spacing: 2px;');
+    const contactItems = document.querySelectorAll('.contact-item');
+    const contactObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 100);
+                contactObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    contactItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        contactObserver.observe(item);
+    });
+
+    console.log('%cAnna Kozak Portfolio', 'color: #d89ba0; font-size: 24px; font-weight: bold; font-family: "Dancing Script", cursive;');
+    console.log('%cModern. Clean. Professional.', 'color: #8a8a8a; font-size: 12px; letter-spacing: 2px;');
 });
